@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Consumption Patterns — The Hour Ahead{% endblock %}
+{% block content %}
+
+<main>
+  <section class="page-header">
+    <div class="section-head">
+      <span class="section-tag">Explore</span>
+      <h2>Real consumption rhythms</h2>
+      <p>Computed live from the loaded dataset on every page load — hover any point for the exact value.</p>
+    </div>
+  </section>
+
+  <section class="patterns-section">
+    <div class="charts-row">
+      <div class="chart-card">
+        <h3>Average draw by hour of day</h3>
+        <div class="chart-frame"><canvas id="hourly-chart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Average draw by day of week</h3>
+        <div class="chart-frame"><canvas id="daily-chart"></canvas></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{% endblock %}

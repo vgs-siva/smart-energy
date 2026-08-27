@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Feature Importance — The Hour Ahead{% endblock %}
+{% block content %}
+
+<main>
+  <section class="page-header">
+    <div class="section-head">
+      <span class="section-tag">Understand</span>
+      <h2>Why the model predicts what it predicts</h2>
+      <p>Built-in gain-based importance from the live model — recomputed on every page load, not a cached image.</p>
+    </div>
+  </section>
+
+  <section class="importance-section">
+    <div class="chart-card wide">
+      <div class="chart-frame"><canvas id="importance-chart"></canvas></div>
+    </div>
+  </section>
+</main>
+
+{% endblock %}

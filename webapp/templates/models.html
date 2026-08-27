@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Model Comparison — The Hour Ahead{% endblock %}
+{% block content %}
+
+<main>
+  <section class="page-header">
+    <div class="section-head">
+      <span class="section-tag">Compare</span>
+      <h2>Four models, one honest test</h2>
+      <p>All four trained on an identical chronological split — never random, since future data can never leak into training for a real forecasting problem.</p>
+    </div>
+  </section>
+
+  <section class="models-section">
+    <div class="table-wrap">
+      <table id="comparison-table">
+        <thead>
+          <tr><th>Model</th><th>MAE (kW)</th><th>RMSE (kW)</th><th>Train Time (s)</th></tr>
+        </thead>
+        <tbody id="comparison-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+{% endblock %}

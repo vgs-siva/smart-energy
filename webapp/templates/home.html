@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Live Predictor — The Hour Ahead{% endblock %}
+{% block content %}
+
+<header class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">Household Load Forecasting &middot; LightGBM &middot; Real Model</p>
+    <h1>What will this household<br>draw from the grid<br><span class="accent">next hour?</span></h1>
+    <p class="hero-sub">A trained gradient-boosting model reading five years of real meter data — predicting near-term power draw from time-of-day rhythm and recent consumption history.</p>
+  </div>
+  <div class="meter-display" id="hero-meter">
+    <div class="meter-label">LIVE PREDICTION</div>
+    <div class="meter-value"><span id="meter-number">--.--</span><span class="meter-unit">kW</span></div>
+    <div class="meter-sub">Scroll down to drive it</div>
+  </div>
+</header>
+
+<main>
+
+  <section class="stats-strip" id="stats">
+    <div class="stat-card">
+      <div class="stat-num" id="stat-rows">--</div>
+      <div class="stat-label">Hourly Readings</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-range">--</div>
+      <div class="stat-label">Date Range</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-mean">--</div>
+      <div class="stat-label">Mean Draw (kW)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-mae">--</div>
+      <div class="stat-label">Model MAE (kW)</div>
+    </div>
+  </section>
+
+  <section class="predict-section" id="predict">
+    <div class="section-head">
+      <span class="section-tag">Interact</span>
+      <h2>Drive the model yourself</h2>
+      <p>Every slider move sends a real request to the Flask backend, which runs the actual trained LightGBM model and returns a genuine prediction — nothing here is precomputed.</p>
+    </div>
+
+    <div class="predict-grid">
+      <div class="controls-panel">
+
+        <div class="control-group">
+          <label for="hour-slider">Hour of day <span class="control-value" id="hour-val">12</span></label>
+          <input type="range" id="hour-slider" min="0" max="23" value="12" step="1">
+          <div class="control-scale"><span>Midnight</span><span>Noon</span><span>11 PM</span></div>
+        </div>
+
+        <div class="control-group">
+          <label for="dow-slider">Day of week <span class="control-value" id="dow-val">Wed</span></label>
+          <input type="range" id="dow-slider" min="0" max="6" value="2" step="1">
+          <div class="control-scale"><span>Mon</span><span>Thu</span><span>Sun</span></div>
+        </div>
+
+        <div class="control-group">
+          <label for="lag1-slider">Consumption 1 hour ago <span class="control-value" id="lag1-val">1.00</span> kW</label>
+          <input type="range" id="lag1-slider" min="0.1" max="4" value="1.0" step="0.05">
+          <div class="control-scale"><span>0.1 kW</span><span>2 kW</span><span>4 kW</span></div>
+        </div>
+
+        <div class="control-group">
+          <label for="lag24-slider">Consumption 24 hours ago <span class="control-value" id="lag24-val">1.00</span> kW</label>
+          <input type="range" id="lag24-slider" min="0.1" max="4" value="1.0" step="0.05">
+          <div class="control-scale"><span>0.1 kW</span><span>2 kW</span><span>4 kW</span></div>
+        </div>
+
+        <div class="control-group">
+          <label for="roll24-slider">24h rolling average <span class="control-value" id="roll24-val">1.00</span> kW</label>
+          <input type="range" id="roll24-slider" min="0.1" max="4" value="1.0" step="0.05">
+          <div class="control-scale"><span>0.1 kW</span><span>2 kW</span><span>4 kW</span></div>
+        </div>
+
+        <div class="control-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="weekend-check">
+            <span>Weekend</span>
+          </label>
+        </div>
+
+        <button id="predict-btn" class="predict-button">
+          <span class="btn-text">Run prediction</span>
+          <span class="btn-loader" hidden></span>
+        </button>
+        <p class="predict-status" id="predict-status"></p>
+      </div>
+
+      <div class="result-panel">
+        <div class="chart-frame"><canvas id="prediction-history-chart"></canvas></div>
+        <p class="chart-caption">Your last few predictions, so you can see how the model reacts as you move the sliders.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,14 @@
+C:\Users\siva kumaran\OneDrive\Documents\smart_energy\data
+C:\Users\siva kumaran\OneDrive\Documents\smart_energy\EverythingList.txt
+C:\Users\siva kumaran\OneDrive\Documents\smart_energy\models
+C:\Users\siva kumaran\OneDrive\Documents\smart_energy\notebooks
+C:\Users\siva kumaran\OneDrive\Documents\smart_energy\reports
+C:\Users\siva kumaran\OneDrive\Documents\smart_energy\src
+C:\Users\siva kumaran\OneDrive\Documents\smart_energy\data\interim
+C:\Users\siva kumaran\OneDrive\Documents\smart_energy\data\preprocessed
+C:\Users\siva kumaran\OneDrive\Documents\smart_energy\data\raw
+C:\Users\siva kumaran\OneDrive\Documents\smart_energy\reports\figures
+C:\Users\siva kumaran\OneDrive\Documents\smart_energy\src\data
+C:\Users\siva kumaran\OneDrive\Documents\smart_energy\src\features
+C:\Users\siva kumaran\OneDrive\Documents\smart_energy\src\models
+C:\Users\siva kumaran\OneDrive\Documents\smart_energy\src\utils
